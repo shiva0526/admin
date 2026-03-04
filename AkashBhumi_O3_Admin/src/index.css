@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-primary: #000009;
+  --bg-secondary: #071428;
+  --bg-glass: rgba(0, 0, 9, 0.4);
+  --border-color: #173C4C;
+  --accent-primary: #568F7C;
+  --accent-hover: #326D6C;
+
+  --text-heading: #FFFFFF;
+  --text-body: #9CA3AF;
+  /* light weight, relaxed */
+  --text-body-alt: #85B093;
+  /* for descriptions */
+  --text-tag: #BDD1BD;
+  /* uppercase, wide tracking */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-body);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-heading);
+  font-weight: 400;
+  /* light to medium weight */
+  letter-spacing: -0.02em;
+  /* tight tracking */
+  line-height: 1.2;
+}
+
+/* Tag/Label Typography */
+.tag-text {
+  color: var(--text-tag);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  /* very wide letter spacing */
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 200ms ease;
+  border: none;
+  background: none;
+}
+
+/* Scrollbar styling for a tech feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-hover);
+}
+
+/* Utility Animations & Transitions */
+.transition-all {
+  transition: all 200ms ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Sidebar and Layout Responsiveness */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform: translateX(-100%);
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
+    position: sticky;
+    transform: translateX(0);
+  }
+
+  .mobile-close {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+}
+
+/* Nav Item Hover States */
+.nav-item:hover {
+  color: var(--accent-primary) !important;
+  text-shadow: 0 0 8px var(--accent-hover);
+}
+
+.nav-item:hover .icon-container {
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 10px var(--accent-hover) !important;
+}
+
+.nav-item:hover svg {
+  stroke: var(--accent-primary) !important;
+}
